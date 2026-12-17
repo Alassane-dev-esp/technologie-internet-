@@ -106,6 +106,8 @@ En déduire pourquoi elle perd toujours contre une autre route qui correspond.
 La route 0.0.0.0/0 compare 0 bit. Elle peut donc correspondre à toutes les adresses IP.
 Cependant, si une autre route correspond à la destination, elle est toujours préférée lorsqu'elle possède un préfixe plus long : /16, /24 ou /32.
 La route par défaut est donc utilisée uniquement lorsqu'aucune autre route ne correspond.
+
+
 🔶 Q5.4 — On ajoute sur R2 une route par défaut vers R1. Que va-t-il arriver au paquet destiné à 172.16.200.1 ?
 
 
