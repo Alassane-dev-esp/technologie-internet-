@@ -2,24 +2,28 @@ PARTIE 1 — CONFIGURATION DE BASE
 
 🔶 Question 1 
 Pourquoi R1 répond-il « unreachable » au lieu de transmettre le paquet ?
+
 Au début du TP, R1 ne possède que les routes correspondant à ses réseaux directement connectés et locaux. Il ne possède aucune route vers le réseau 172.16.8.0/24.
 Il ne connaît donc aucun chemin pour atteindre PC3 (172.16.8.10). Il détruit le paquet et renvoie à PC1 un message ICMP Destination unreachable.
 
 PARTIE 2 — REMISE DIRECTE
 
 🔶 Q2.1 — Quelle adresse IP est demandée dans l’ARP Request ? Pourquoi celle-ci ?
+
 PC1 demande l'adresse MAC correspondant à 192.168.10.12, qui est l'adresse IP de PC2. Les deux machines appartiennent au même réseau 192.168.10.0/24. PC1 peut donc communiquer directement avec PC2.
 
 🔶 Q2.2 — La MAC de R1 apparaît-elle dans l’échange ? Conclure.
 Non, la MAC de R1 n'apparaît pas dans l'échange ARP entre PC1 et PC2. Cela montre que la communication se fait directement entre les deux PC, sans passer par le routeur.
 
 🔶 Q2.3 — Écrire le calcul (ET logique avec le masque /24) qui permet à PC1 de décider que PC2 est local.
+
 Adresse IP de PC1 : 192.168.10.11
 Masque /24 : 255.255.255.0
 
 PARTIE 3 — LA REMISE INDIRECTE
 
 🔶 Q3.1 — Sur le segment 1, quelle IP est cherchée par l’ARP ? Pourquoi PC1 ne cherche-t-il pas la MAC de 172.16.8.10 ?
+
 PC1 cherche l’adresse MAC de sa passerelle par défaut, 192.168.10.1 (R1). En effet, PC1 et PC3 ne sont pas dans le même réseau. PC1 ne peut donc pas communiquer directement avec PC3 : il transmet le paquet à son routeur, qui se chargera de l’acheminer vers la destination.
 
 🔶 Q3.2 — Comparer les colonnes IP et MAC entre les trois segments. Qu’est-ce qui change, qu’est-ce qui ne change pas ?
